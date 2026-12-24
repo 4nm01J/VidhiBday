@@ -1,0 +1,203 @@
+/* ── Vidhi Tagde ♡ My Territory — dreamy pink night theme ─────────────── */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:#ffe9f3;font-family:"Poppins",system-ui,sans-serif;
+  background:
+    radial-gradient(1100px 600px at 15% -5%, #7b1e57 0%, transparent 60%),
+    radial-gradient(900px 700px at 95% 10%, #4b1d7a 0%, transparent 55%),
+    radial-gradient(800px 600px at 50% 115%, #8a2456 0%, transparent 60%),
+    linear-gradient(180deg,#26071d 0%,#160313 55%,#22081c 100%);
+  min-height:100vh;overflow-x:hidden;
+}
+::selection{background:#ff5da2;color:#fff}
+.hidden{display:none!important}
+#bgCanvas,#confettiCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#bgCanvas{z-index:0}#confettiCanvas{z-index:60}
+.glow{position:fixed;border-radius:50%;filter:blur(90px);opacity:.55;pointer-events:none;z-index:0;animation:drift 14s ease-in-out infinite alternate}
+.glow-a{width:420px;height:420px;background:#ff5da2;top:-120px;left:-120px}
+.glow-b{width:380px;height:380px;background:#9b59ff;top:35%;right:-140px;animation-delay:-5s}
+.glow-c{width:340px;height:340px;background:#ff8f3d;bottom:-140px;left:30%;opacity:.3;animation-delay:-9s}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(50px,40px) scale(1.15)}}
+main{position:relative;z-index:2;max-width:1020px;margin:0 auto;padding:24px 18px 40px}
+
+/* music button */
+.music-btn{position:fixed;right:16px;bottom:16px;z-index:70;width:56px;height:56px;border-radius:50%;border:2px solid rgba(255,255,255,.4);background:linear-gradient(135deg,#ff5da2,#9b59ff);color:#fff;font-size:24px;cursor:pointer;box-shadow:0 10px 30px rgba(255,93,162,.5)}
+.music-btn.playing{animation:pulse 1.2s ease-in-out infinite}
+.music-btn.muted{filter:grayscale(1);opacity:.6}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+
+/* ── GATE ── */
+#gate{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(22,3,19,.72);backdrop-filter:blur(10px);transition:opacity .7s,visibility .7s}
+#gate.opened{opacity:0;visibility:hidden}
+.gate-card{text-align:center;max-width:440px;width:100%;padding:38px 28px;border-radius:28px;background:linear-gradient(160deg,rgba(255,93,162,.22),rgba(155,89,255,.16));border:1px solid rgba(255,255,255,.35);box-shadow:0 30px 80px rgba(0,0,0,.5);animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.gate-envelope{font-size:64px;filter:drop-shadow(0 10px 20px rgba(255,93,162,.6))}
+.gate-for{letter-spacing:.25em;text-transform:uppercase;font-size:12px;color:#ffb9d9;margin:10px 0 2px}
+.gate-name{font-family:"Great Vibes",cursive;font-size:58px;line-height:1.1;margin:0;background:linear-gradient(90deg,#ffd1e8,#ff5da2,#ffc46b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gate-date{color:#ffd9ec;font-weight:600;letter-spacing:.15em;margin:6px 0 22px}
+.open-btn{border:0;cursor:pointer;color:#fff;font-family:inherit;font-weight:700;font-size:17px;padding:16px 26px;border-radius:999px;background:linear-gradient(90deg,#ff5da2,#ff8f3d);box-shadow:0 14px 36px rgba(255,93,162,.55);transition:transform .2s}
+.open-btn:hover{transform:scale(1.05)}
+.gate-note{font-size:13px;color:#ffc7de;margin:16px 0 0}
+
+/* ── HERO ── */
+.hero{text-align:center;padding:26px 0 8px}
+.hero-badge{display:inline-block;padding:9px 20px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);font-weight:600;font-size:14px;letter-spacing:.04em;backdrop-filter:blur(6px)}
+.hero-happy{font-size:clamp(20px,4vw,27px);letter-spacing:.45em;text-transform:uppercase;color:#ffb9d9;margin:26px 0 0;font-weight:500}
+.hero-name{font-family:"Great Vibes",cursive;font-size:clamp(58px,13vw,118px);line-height:1.05;margin:4px 0 8px;background:linear-gradient(90deg,#ffe3f0,#ff5da2 45%,#ffc46b);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 24px rgba(255,93,162,.35))}
+.hero-sub{font-size:clamp(16px,3vw,20px);color:#ffd9ec;line-height:1.6;margin:0 auto}
+.hero-sub strong{color:#ff8fbf}.hero-sub em{color:#ffc46b;font-style:normal;font-weight:700}
+.hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.pill-btn{display:inline-block;border:0;cursor:pointer;text-decoration:none;font-family:inherit;font-weight:700;font-size:15px;color:#fff;padding:14px 24px;border-radius:999px;background:linear-gradient(90deg,#ff5da2,#9b59ff);box-shadow:0 12px 30px rgba(255,93,162,.45);transition:transform .2s}
+.pill-btn:hover{transform:translateY(-3px) scale(1.03)}
+.pill-btn.ghost{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);box-shadow:none}
+.hero-art{position:relative;max-width:560px;margin:38px auto 10px}
+.hero-art img{width:100%;border-radius:28px;border:2px solid rgba(255,255,255,.3);box-shadow:0 30px 70px rgba(0,0,0,.55);display:block;aspect-ratio:4/3;object-fit:cover;background:#3a1030}
+/* heart sparkle canvas now lives in .heart-box beside the code */
+.sticker{position:absolute;padding:8px 14px;border-radius:14px;font-size:13px;font-weight:700;background:#fff;color:#b3125f;box-shadow:0 10px 24px rgba(0,0,0,.35);animation:bob 2.6s ease-in-out infinite}
+.sticker-1{top:-16px;left:-8px;transform:rotate(-6deg)}
+.sticker-2{top:38%;right:-20px;transform:rotate(5deg);background:#ffd9ec;animation-delay:-.8s}
+.sticker-3{bottom:-14px;left:8%;transform:rotate(-3deg);background:#ffe9b8;color:#8a5a00;animation-delay:-1.6s}
+
+/* ── CARDS / SECTIONS ── */
+.card,.code-card,.love-note{background:linear-gradient(165deg,rgba(255,255,255,.12),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.22);border-radius:26px;backdrop-filter:blur(10px);box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.card{padding:30px 24px;margin:26px 0;text-align:center}
+.card h3,.section-title{font-size:clamp(22px,4vw,30px);margin:0 0 8px;color:#ffd1e8}
+.muted{color:#eec3d8;margin:0 0 14px}
+.center{text-align:center}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+.reveal.shown{opacity:1;transform:none}
+
+/* countdown */
+.count-grid{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.count-grid>div{min-width:82px;padding:16px 10px;border-radius:18px;background:rgba(22,3,19,.55);border:1px solid rgba(255,93,162,.45)}
+.count-grid span{display:block;font-size:34px;font-weight:800;color:#ff8fbf;line-height:1}
+.count-grid small{letter-spacing:.2em;text-transform:uppercase;font-size:11px;color:#ffc7de}
+
+/* code typing stage (full-page original, reborn) + love note */
+.code-stage{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:20px;margin:26px 0;align-items:stretch}
+.code-card{overflow:hidden;text-align:left;display:flex;flex-direction:column}
+.code-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:rgba(0,0,0,.35);border-bottom:1px solid rgba(255,255,255,.15)}
+.code-bar span{width:13px;height:13px;border-radius:50%;flex:none}
+.code-bar span:nth-child(1){background:#ff5f57}.code-bar span:nth-child(2){background:#febc2e}.code-bar span:nth-child(3){background:#28c840}
+.code-bar em{margin-left:8px;font-style:normal;font-size:12px;color:#eec3d8;font-family:"JetBrains Mono",monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#typedCode{flex:1;margin:0;padding:22px 20px;font-family:"JetBrains Mono",Consolas,monospace;font-size:clamp(11.5px,2.6vw,15px);line-height:1.65;color:#ffe9f3;white-space:pre-wrap;overflow-wrap:anywhere;min-height:340px}
+#typedCode .c{color:#8affc1}#typedCode .k{color:#ff8fbf;font-weight:700}#typedCode .s{color:#ffc46b}
+#typedCode .cursor{color:#ff5da2;animation:blink 1s steps(1) infinite}
+#typedCode.done{text-shadow:0 0 22px rgba(255,93,162,.35)}
+@keyframes blink{50%{opacity:0}}
+.code-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.25)}
+.replay-btn{border:1px solid rgba(255,143,191,.6);cursor:pointer;font-family:inherit;font-weight:700;font-size:13px;color:#ffd1e8;padding:9px 16px;border-radius:999px;background:rgba(255,93,162,.15);min-height:40px}
+.replay-btn:hover{background:rgba(255,93,162,.3)}
+.code-foot-note{font-size:12px;color:#eec3d8}
+.heart-box{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:22px 14px;border-radius:26px;background:linear-gradient(165deg,rgba(255,93,162,.16),rgba(155,89,255,.1));border:1px solid rgba(255,255,255,.22);box-shadow:0 24px 60px rgba(0,0,0,.4)}
+#heartCanvas{width:100%;max-width:320px;height:auto;aspect-ratio:360/300;pointer-events:none;filter:drop-shadow(0 0 16px rgba(255,93,162,.75))}
+.heart-caption{margin:0;text-align:center;color:#ffc7de;font-size:14px;line-height:1.6}
+.love-note{padding:28px 24px;margin:26px 0;border-radius:26px;background:linear-gradient(165deg,rgba(255,255,255,.12),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(10px);box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.love-note h3{margin:0 0 12px;color:#ffd1e8;font-size:24px}
+.love-note p{color:#ffe3f0;line-height:1.7}
+.love-note strong{color:#ff8fbf}
+
+/* cake */
+.cake-wrap{width:min(280px,86vw);margin:26px auto 8px;position:relative}
+.candles{display:flex;justify-content:space-around;padding:0 22px;position:relative;z-index:2}
+.candle{width:12px;height:44px;border-radius:4px;background:repeating-linear-gradient(45deg,#ff8fbf 0 6px,#fff 6px 12px);position:relative}
+.flame{position:absolute;left:50%;top:-20px;transform:translateX(-50%);width:14px;height:22px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 80%,#fff6c9,#ffb347 55%,#ff6b35);box-shadow:0 0 18px 6px rgba(255,170,60,.55);animation:flick .18s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes flick{from{transform:translateX(-50%) scale(1) rotate(-2deg)}to{transform:translateX(-50%) scale(1.12) rotate(2deg)}}
+.cake-wrap.blown .flame{opacity:0;transform:translateX(-50%) scale(.2);transition:.4s}
+.tier{margin:0 auto;border-radius:12px;position:relative}
+.tier-3{width:54%;height:44px;background:linear-gradient(#ff9ecb,#ff5da2)}
+.tier-2{width:74%;height:50px;background:linear-gradient(#ffb3d9,#ff7ab0)}
+.tier-1{width:96%;height:56px;background:linear-gradient(#ffc7de,#ff5da2)}
+.tier::before{content:"";position:absolute;top:-8px;left:0;right:0;height:16px;border-radius:10px;background:#fff0f7}
+.plate{width:104%;height:16px;margin:10px auto 0;border-radius:50%;background:radial-gradient(ellipse,#ffe9b8,#c98a2d)}
+.wish-msg{min-height:28px;font-weight:700;color:#ffc46b;font-size:17px;margin:16px 0 0}
+
+/* balloons */
+.balloons{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;padding:14px 0 4px}
+.balloon{width:78px;height:98px;border:0;cursor:pointer;position:relative;font-size:30px;display:flex;align-items:flex-start;justify-content:center;padding-top:16px;color:#fff;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,.35);animation:floaty 3s ease-in-out infinite;transition:transform .25s,opacity .25s}
+.balloon::after{content:"";position:absolute;bottom:-16px;left:50%;width:2px;height:18px;background:rgba(255,255,255,.5)}
+.balloon.popped{transform:scale(1.7);opacity:0;pointer-events:none}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+
+/* coupons */
+.coupons{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.coupon{font-family:inherit;cursor:pointer;text-align:center;padding:26px 16px;border-radius:20px;color:#5b0f36;background:linear-gradient(160deg,#fff,#ffd9ec);border:2px dashed #ff5da2;box-shadow:0 18px 40px rgba(0,0,0,.35);transition:transform .2s;position:relative}
+.coupon:hover{transform:translateY(-5px) rotate(-1deg)}
+.coupon-emoji{display:block;font-size:38px;margin-bottom:8px}
+.coupon strong{font-size:18px}
+.coupon small{display:block;color:#9b4a73;margin-top:4px}
+.coupon .stamp{display:inline-block;margin-top:14px;padding:5px 12px;border:2px solid #b3125f;border-radius:8px;color:#b3125f;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;transform:rotate(-4deg)}
+.coupon.redeemed .stamp{background:#b3125f;color:#fff}
+
+footer{text-align:center;margin-top:44px;color:#eec3d8;line-height:1.7}
+footer a{color:#ff8fbf;font-weight:700;text-decoration:none}
+.foot-by{font-size:13px;color:#c99bb4}
+
+/* ── touch targets ── */
+.pill-btn,.open-btn,.replay-btn,.coupon,.balloon,.music-btn{-webkit-tap-highlight-color:transparent}
+.pill-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px}
+
+/* ── tablet: stack code + heart ── */
+@media(max-width:900px){
+  .code-stage{grid-template-columns:1fr}
+  .heart-box{padding:14px}
+  #heartCanvas{max-width:260px}
+  .coupons{grid-template-columns:1fr}
+}
+
+/* ── phones ── */
+@media(max-width:700px){
+  main{padding:16px 14px 48px}
+  .music-btn{width:48px;height:48px;font-size:20px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}
+  /* gate */
+  .gate-card{padding:28px 20px;border-radius:22px}
+  .gate-envelope{font-size:52px}
+  .gate-name{font-size:clamp(42px,13vw,54px)}
+  .open-btn{width:100%;min-height:54px;font-size:16px;padding:14px 18px}
+  /* hero */
+  .hero{padding-top:14px}
+  .hero-badge{font-size:12.5px;padding:8px 14px;max-width:94%}
+  .hero-happy{font-size:15px;letter-spacing:.28em;margin-top:20px}
+  .hero-name{font-size:clamp(52px,16vw,72px)}
+  .hero-sub{font-size:16px}
+  .hero-cta{flex-direction:column;align-items:stretch;margin:20px auto 0;max-width:340px}
+  .hero-cta .pill-btn{width:100%}
+  .hero-art{margin:30px auto 6px}
+  .sticker{font-size:11px;padding:6px 10px;border-radius:10px}
+  .sticker-1{top:-12px;left:2px}
+  .sticker-2{right:2px;top:36%}
+  .sticker-3{bottom:-12px;left:4%}
+  /* cards */
+  .card{padding:22px 16px;margin:18px 0;border-radius:20px}
+  .card h3,.section-title{font-size:21px}
+  /* countdown: 4 mini tiles in one row */
+  .count-grid{gap:8px}
+  .count-grid>div{flex:1 1 0;min-width:0;padding:12px 4px;border-radius:14px}
+  .count-grid span{font-size:23px}
+  .count-grid small{font-size:9px;letter-spacing:.12em}
+  /* code stage */
+  .code-stage{margin:18px 0;gap:16px}
+  #typedCode{padding:16px 14px;min-height:300px;line-height:1.55}
+  .code-bar em{font-size:11px}
+  .code-foot{padding:10px 12px}
+  .code-foot-note{display:none}
+  .heart-caption{font-size:13px}
+  .love-note{padding:22px 18px;margin:18px 0}
+  .love-note .pill-btn{width:100%}
+  /* cake + balloons + coupons */
+  .wish-msg{font-size:15px}
+  .balloons{gap:10px}
+  .balloon{width:64px;height:82px;font-size:24px;padding-top:12px}
+  .coupon{padding:20px 14px}
+  footer{font-size:14px;margin-top:32px}
+}
+@media(max-width:380px){
+  .count-grid span{font-size:20px}
+  .balloon{width:56px;height:74px}
+  .hero-happy{letter-spacing:.2em}
+}
+@media(prefers-reduced-motion:reduce){
+  .glow,.gate-card,.sticker,.balloon,.flame{animation:none!important}
+  .reveal{opacity:1;transform:none;transition:none}
+}

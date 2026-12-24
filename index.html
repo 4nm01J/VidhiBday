@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Happy Birthday Vidhi Tagde ♡ My Territory</title>
+<meta name="description" content="A pookie little birthday surprise for Vidhi Tagde — 23 September, my territory ♡" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<link href="css/style1.css" type="text/css" rel="stylesheet" />
+</head>
+<body>
+
+<!-- floating heart particles + confetti -->
+<canvas id="bgCanvas" aria-hidden="true"></canvas>
+<canvas id="confettiCanvas" aria-hidden="true"></canvas>
+<div class="glow glow-a" aria-hidden="true"></div>
+<div class="glow glow-b" aria-hidden="true"></div>
+<div class="glow glow-c" aria-hidden="true"></div>
+
+<audio id="hbdSong" src="song.mp3" loop preload="auto"></audio>
+<button id="musicBtn" class="music-btn" type="button" aria-label="Play or pause birthday song">♪</button>
+
+<!-- ═══ GATE : browsers block sound-autoplay, so one tap = guaranteed music ═══ -->
+<div id="gate" role="dialog" aria-label="Open your birthday surprise">
+  <div class="gate-card">
+    <div class="gate-envelope">💌</div>
+    <p class="gate-for">a surprise, just for you</p>
+    <h1 class="gate-name">Vidhi Tagde</h1>
+    <p class="gate-date">♡ 23 September ♡</p>
+    <button id="openBtn" class="open-btn" type="button">Tap to Open Your Surprise 💝</button>
+    <p class="gate-note">🎵 song will play the moment you tap</p>
+  </div>
+</div>
+
+<main id="page" class="hidden">
+  <!-- ═══ HERO ═══ -->
+  <header class="hero">
+    <div class="hero-badge">🎂 23 September &nbsp;·&nbsp; My Territory's Day ♡</div>
+    <h2 class="hero-happy">Happy Birthday</h2>
+    <h1 class="hero-name">Vidhi Tagde</h1>
+    <p class="hero-sub">To my <strong>pookie</strong>, my favourite person,<br />my whole <em>territory</em> — today is all about you 💗</p>
+    <div class="hero-cta">
+      <button class="pill-btn" id="rainBtn" type="button">Make It Rain Hearts 🌧️💕</button>
+      <a class="pill-btn ghost" href="#cake">Jump to Cake 🎂 ↓</a>
+    </div>
+
+    <div class="hero-art">
+      <img src="img/cute-birthday.png" alt="A cute teddy bear with a birthday cake, balloons and hearts for Vidhi" onerror="this.onerror=null;this.src='smile.gif'" />
+      <span class="sticker sticker-1">my pookie 🧸💗</span>
+      <span class="sticker sticker-2">23 · 09 ♡</span>
+      <span class="sticker sticker-3">my territory 👑</span>
+    </div>
+  </header>
+
+  <!-- ═══ CODE TYPING — the original coder's-way animation, back & bigger ═══ -->
+  <section class="code-stage reveal" id="codeSection" aria-label="Birthday message written in code">
+    <div class="code-card">
+      <div class="code-bar"><span></span><span></span><span></span><em>for-vidhi.java — with love</em></div>
+      <pre id="typedCode" aria-label="Birthday code for Vidhi Tagde"></pre>
+      <div class="code-foot">
+        <button id="replayBtn" class="replay-btn" type="button">↻ Replay typing</button>
+        <span class="code-foot-note">typed with love, line by line 💻💗</span>
+      </div>
+    </div>
+    <div class="heart-box">
+      <canvas id="heartCanvas" width="360" height="300" aria-hidden="true"></canvas>
+      <p class="heart-caption">a heart made of a thousand little sparks,<br />just like my love for you ♡</p>
+    </div>
+  </section>
+
+  <!-- ═══ COUNTDOWN ═══ -->
+  <section class="card countdown-card reveal">
+    <h3 id="countTitle">⏳ Counting down to your next 23 September…</h3>
+    <div class="count-grid">
+      <div><span id="cdD">00</span><small>days</small></div>
+      <div><span id="cdH">00</span><small>hours</small></div>
+      <div><span id="cdM">00</span><small>minutes</small></div>
+      <div><span id="cdS">00</span><small>seconds</small></div>
+    </div>
+  </section>
+
+  <!-- ═══ LOVE NOTE ═══ -->
+  <section class="love-note reveal">
+    <h3>While(true) { loveYou++; } ♾️</h3>
+    <p>Every year on <strong>23 September</strong> the world gets a little cuter, because that's the day <strong>Vidhi Tagde</strong> arrived. New rule, effective today: no sadness, unlimited snacks, unlimited hugs, and unlimited late-night talks. This territory is permanently reserved — <em>by me, for you.</em> 😌💗</p>
+    <button class="pill-btn" id="loveBtn" type="button">Press for Unlimited Love <span id="loveCount">0</span></button>
+  </section>
+
+  <!-- ═══ CAKE ═══ -->
+  <section id="cake" class="card cake-card reveal">
+    <h3>Make a wish, birthday girl 🎂</h3>
+    <p class="muted">Tap the button — blow out the candles, lock the wish in, collect the confetti.</p>
+    <div class="cake-wrap" id="cakeWrap" aria-hidden="true">
+      <div class="candles">
+        <div class="candle"><i class="flame"></i></div>
+        <div class="candle"><i class="flame"></i></div>
+        <div class="candle"><i class="flame"></i></div>
+        <div class="candle"><i class="flame"></i></div>
+        <div class="candle"><i class="flame"></i></div>
+      </div>
+      <div class="tier tier-3"></div>
+      <div class="tier tier-2"></div>
+      <div class="tier tier-1"></div>
+      <div class="plate"></div>
+    </div>
+    <button class="pill-btn" id="wishBtn" type="button">Blow the Candles &amp; Make a Wish 🕯️✨</button>
+    <p id="wishMsg" class="wish-msg" role="status"></p>
+  </section>
+
+  <!-- ═══ BALLOONS ═══ -->
+  <section class="card reveal">
+    <h3>Pop the balloons, pookie 🎈</h3>
+    <p class="muted">Every balloon hides a little secret. Tap them all!</p>
+    <div class="balloons" id="balloons"></div>
+    <p id="balloonMsg" class="wish-msg" role="status"></p>
+  </section>
+
+  <!-- ═══ COUPONS ═══ -->
+  <section class="reveal">
+    <h3 class="section-title">🎟️ Official Territory Coupons</h3>
+    <p class="muted center">Valid forever. No expiry. Redeemable anytime, anywhere.</p>
+    <div class="coupons">
+      <button class="coupon" type="button" data-msg="Unlimited hug coupon activated 🤗💗">
+        <span class="coupon-emoji">🤗</span><strong>One Tight Hug</strong><small>valid forever · redeem anytime</small><em class="stamp">Tap to redeem</em>
+      </button>
+      <button class="coupon" type="button" data-msg="Date coupon locked in 🍕🎬💕">
+        <span class="coupon-emoji">🍕🎬</span><strong>A Cute Date</strong><small>food + movie + your smile</small><em class="stamp">Tap to redeem</em>
+      </button>
+      <button class="coupon" type="button" data-msg="Your wish coupon is already in my pocket ✨👑">
+        <span class="coupon-emoji">✨</span><strong>Any One Wish</strong><small>name it, it's done. territory rules.</small><em class="stamp">Tap to redeem</em>
+      </button>
+    </div>
+  </section>
+
+  <footer id="copyright">
+    <p>Made with endless love, only for <strong>Vidhi Tagde</strong> ♡ my territory, my pookie ♡</p>
+    <p class="foot-by">by <strong>Anmol Jaisinghani</strong> · 23 September, always 💗</p>
+  </footer>
+</main>
+
+<script src="js/pookie.js"></script>
+</body>
+</html>
